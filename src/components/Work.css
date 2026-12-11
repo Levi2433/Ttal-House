@@ -1,0 +1,188 @@
+.work {
+  position: relative;
+  padding: 110px 0 100px;
+  background: #fff;
+}
+
+.work__title {
+  margin-bottom: 48px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s var(--ease);
+}
+
+.work__title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 16px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s var(--ease) 0.5s;
+}
+
+/* ---------- Grid ---------- */
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  perspective: 1000px;
+}
+
+.work__card {
+  --rx: 0;
+  --ry: 0;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #3a2f29;
+  box-shadow: 0 24px 50px -28px rgba(30, 20, 10, 0.7);
+  opacity: 0;
+  transform: translateY(60px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s var(--ease),
+    box-shadow 0.4s ease;
+}
+
+.work.is-visible .work__card:nth-child(1) { transition-delay: 0.15s, 0.15s, 0s; }
+.work.is-visible .work__card:nth-child(2) { transition-delay: 0.3s, 0.3s, 0s; }
+.work.is-visible .work__card:nth-child(3) { transition-delay: 0.45s, 0.45s, 0s; }
+
+/* Kirib bo'lgach 3D burilish ishlaydi */
+.work.is-visible .work__card:hover {
+  transition-delay: 0s;
+  transform: rotateY(calc(var(--rx) * 8deg)) rotateX(calc(var(--ry) * -8deg)) translateY(-8px);
+  box-shadow: 0 40px 70px -26px rgba(181, 143, 46, 0.7);
+}
+
+.work__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease), filter 0.6s ease;
+}
+
+.work__fallback {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(217, 177, 79, 0.4), transparent 55%),
+    linear-gradient(150deg, #5a4a3e, #2a221d);
+}
+
+.work__card:hover .work__bg {
+  transform: scale(1.12);
+}
+
+.work__shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(70, 52, 40, 0.5);
+  transition: background 0.5s ease;
+}
+
+.work__card:hover .work__shade {
+  background: linear-gradient(0deg, rgba(40, 28, 20, 0.78), rgba(70, 52, 40, 0.45));
+}
+
+/* ---------- Kontent ---------- */
+.work__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.work__name {
+  max-width: 200px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.6s var(--ease);
+}
+
+.work__btn {
+  width: 100%;
+  max-width: 220px;
+  height: 0;
+  margin-top: 0;
+  padding: 0;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition:
+    height 0.5s var(--ease),
+    margin-top 0.5s var(--ease),
+    opacity 0.4s ease,
+    transform 0.5s var(--ease),
+    background 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.work__card:hover .work__btn,
+.work__card:focus-within .work__btn {
+  height: 46px;
+  margin-top: 22px;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* ---------- Ko'rinish holati ---------- */
+.work.is-visible .work__title,
+.work.is-visible .work__card {
+  opacity: 1;
+  transform: none;
+}
+
+.work.is-visible .work__title::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .work { padding: 80px 0 70px; }
+  .work__grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+@media (max-width: 560px) {
+  .work__grid { grid-template-columns: 1fr; }
+}
+
+/* Sensorli ekranlarda tugma doim ko'rinadi */
+@media (hover: none) {
+  .work__btn {
+    height: 46px;
+    margin-top: 22px;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work *,
+  .work *::before,
+  .work *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .work__title,
+  .work__card {
+    opacity: 1;
+    transform: none;
+  }
+
+  .work__title::after { transform: none; }
+}

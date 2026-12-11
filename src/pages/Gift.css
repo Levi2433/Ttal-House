@@ -1,0 +1,243 @@
+/* Umumiy sahifa stillari (.medi, .medi__title, .medi__crumbs ...) Medi.css dan keladi */
+
+.gift__list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Qator ---------- */
+.gift__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 36px;
+  padding: 30px 0;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s ease, transform 0.9s var(--ease);
+}
+
+/* Pastki ajratuvchi chiziq chizilib chiqadi */
+.gift__row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(217, 177, 79, 0.15));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.3s var(--ease) 0.3s;
+}
+
+.gift__row.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.gift__row.is-visible::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Rasm ---------- */
+.gift__thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #2a221d;
+  box-shadow: 0 20px 40px -24px rgba(30, 20, 10, 0.7);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.1s var(--ease) 0.15s, box-shadow 0.4s ease;
+}
+
+.gift__row.is-visible .gift__thumb {
+  clip-path: inset(0 0 0 0);
+}
+
+.gift__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.gift__fallback {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(217, 177, 79, 0.4), transparent 55%),
+    linear-gradient(150deg, #5a4a3e, #2a221d);
+}
+
+.gift__row:hover .gift__img {
+  transform: scale(1.1);
+}
+
+.gift__row:hover .gift__thumb {
+  box-shadow: 0 28px 50px -22px rgba(181, 143, 46, 0.7);
+}
+
+.gift__num {
+  position: absolute;
+  left: 10px;
+  bottom: 6px;
+  font-family: "Jost", sans-serif;
+  font-size: 34px;
+  font-weight: 200;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Matn ---------- */
+.gift__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.gift__name {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text);
+  transition: color 0.3s ease, transform 0.5s var(--ease);
+}
+
+.gift__row:hover .gift__name {
+  color: var(--gold-dark);
+  transform: translateX(6px);
+}
+
+.gift__desc {
+  margin-top: 10px;
+  max-width: 560px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.gift__btn {
+  height: 36px;
+  margin-top: auto;
+  padding: 0 38px;
+  font-size: 12px;
+}
+
+/* ---------- Modal ---------- */
+.gift__modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(15, 12, 8, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: gift-fade 0.4s ease both;
+}
+
+.gift__dialog {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  background: #fff;
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
+  animation: gift-pop 0.6s var(--ease) both;
+}
+
+.gift__dialog-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+.gift__dialog-body {
+  padding: 26px 30px 32px;
+}
+
+.gift__dialog-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.gift__dialog-text {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.gift__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.4s var(--ease);
+}
+
+.gift__close:hover {
+  background: var(--gold);
+  transform: rotate(90deg);
+}
+
+.gift__btn:focus-visible,
+.gift__close:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes gift-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gift-pop {
+  from { opacity: 0; transform: translateY(40px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .gift__row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gift__btn {
+    margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift__row,
+  .gift__thumb,
+  .gift__row::after {
+    transition: none !important;
+  }
+
+  .gift__row {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gift__thumb { clip-path: none; }
+  .gift__row::after { transform: scaleX(1); }
+  .gift__modal,
+  .gift__dialog { animation: none; }
+}

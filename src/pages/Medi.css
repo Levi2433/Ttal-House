@@ -1,0 +1,322 @@
+.medi {
+  position: relative;
+  min-height: 78vh;
+  padding: 150px 0 130px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.medi__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.medi__blob--a {
+  right: -140px;
+  top: 40px;
+  width: 440px;
+  height: 440px;
+  background: rgba(217, 177, 79, 0.2);
+  animation: medi-blob 16s ease-in-out infinite alternate;
+}
+
+.medi__blob--b {
+  left: -160px;
+  bottom: 20px;
+  width: 380px;
+  height: 380px;
+  background: rgba(217, 177, 79, 0.14);
+  animation: medi-blob 20s ease-in-out infinite alternate-reverse;
+}
+
+.medi__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Breadcrumb ---------- */
+.medi__crumbs,
+.medi__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  animation: medi-fade 0.8s var(--ease) 0.2s both;
+}
+
+.medi__crumbs a,
+.medi__back {
+  transition: color 0.3s ease;
+}
+
+.medi__crumbs a:hover,
+.medi__back:hover {
+  color: var(--gold-dark);
+}
+
+.medi__crumbs span {
+  color: var(--text);
+}
+
+/* ---------- Sarlavha ---------- */
+.medi__title {
+  margin-bottom: 48px;
+  animation: medi-rise 0.9s var(--ease) 0.3s both;
+}
+
+.medi__title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 16px;
+  background: var(--gold);
+  transform-origin: left;
+  animation: medi-line 1s var(--ease) 0.8s both;
+}
+
+/* ---------- Grid ---------- */
+.medi__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  perspective: 1000px;
+}
+
+.medi__card {
+  --rx: 0;
+  --ry: 0;
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #3a2f29;
+  box-shadow: 0 24px 50px -28px rgba(30, 20, 10, 0.7);
+  transition: transform 0.5s var(--ease), box-shadow 0.4s ease;
+  animation: medi-card 1s var(--ease) backwards;
+}
+
+.medi__card:nth-child(1) { animation-delay: 0.5s; }
+.medi__card:nth-child(2) { animation-delay: 0.65s; }
+.medi__card:nth-child(3) { animation-delay: 0.8s; }
+
+.medi__card:hover {
+  transform: rotateY(calc(var(--rx) * 8deg)) rotateX(calc(var(--ry) * -8deg)) translateY(-8px);
+  box-shadow: 0 40px 70px -26px rgba(181, 143, 46, 0.7);
+}
+
+/* Yaltirash (shine) */
+.medi__card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -70%;
+  z-index: 3;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.medi__card:hover::after {
+  left: 140%;
+  transition: left 0.9s ease;
+}
+
+.medi__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.medi__fallback {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(217, 177, 79, 0.4), transparent 55%),
+    linear-gradient(150deg, #5a4a3e, #2a221d);
+}
+
+.medi__card:hover .medi__bg,
+.medi__card:hover .medi__review {
+  transform: scale(1.1);
+}
+
+.medi__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(70, 52, 40, 0.5);
+  transition: background 0.5s ease;
+}
+
+.medi__card:hover .medi__shade {
+  background: linear-gradient(0deg, rgba(40, 28, 20, 0.78), rgba(70, 52, 40, 0.45));
+}
+
+/* ---------- Sharhlar kartasi ---------- */
+.medi__review {
+  position: absolute;
+  inset: 0;
+  padding: 0 0 20px;
+  background: #f4f1ea;
+  transition: transform 1.2s var(--ease);
+}
+
+.medi__review-head {
+  padding: 14px 18px 12px;
+  background: #5a4a3e;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.medi__review-head b {
+  display: block;
+  font-size: 15px;
+  color: #fff;
+}
+
+.medi__review-stars {
+  display: flex;
+  gap: 4px;
+  padding: 18px 18px 14px;
+  color: #3f8f2f;
+}
+
+.medi__review-line {
+  display: block;
+  height: 8px;
+  margin: 12px 18px 0;
+  border-radius: 4px;
+  background: rgba(60, 60, 60, 0.18);
+}
+
+.medi__review-line--short {
+  width: 55%;
+}
+
+/* ---------- Kontent ---------- */
+.medi__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.medi__name {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+}
+
+.medi__btn {
+  width: 100%;
+  max-width: 220px;
+  height: 0;
+  margin-top: 0;
+  padding: 0;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition:
+    height 0.5s var(--ease),
+    margin-top 0.5s var(--ease),
+    opacity 0.4s ease,
+    transform 0.5s var(--ease);
+}
+
+.medi__card:hover .medi__btn,
+.medi__card:focus-visible .medi__btn {
+  height: 46px;
+  margin-top: 22px;
+  opacity: 1;
+  transform: none;
+}
+
+.medi__card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+/* ---------- Bo'sh (hali to'ldirilmagan) sahifalar uchun ---------- */
+.medi--stub {
+  min-height: 70vh;
+}
+
+.medi__stub-text {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+  animation: medi-rise 0.9s var(--ease) 0.5s both;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes medi-rise {
+  from { opacity: 0; transform: translateY(34px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes medi-fade {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes medi-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes medi-card {
+  from { opacity: 0; transform: translateY(70px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes medi-blob {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-70px, 60px) scale(1.2); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .medi { padding: 130px 0 90px; }
+  .medi__grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+@media (max-width: 560px) {
+  .medi__grid { grid-template-columns: 1fr; }
+}
+
+/* Sensorli ekranlarda tugma doim ko'rinadi */
+@media (hover: none) {
+  .medi__btn {
+    height: 46px;
+    margin-top: 22px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medi *,
+  .medi *::before,
+  .medi *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
