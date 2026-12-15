@@ -11,7 +11,7 @@
   token yoki parolni HECH QACHON VITE_ bilan yozmang. Ular faqat Netlify funksiyasida bo'ladi.
 */
 
-const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || "/api/send-message";
+const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || "/api/send-message.mjs";
 const DEMO = import.meta.env.DEV && !import.meta.env.VITE_CONTACT_ENDPOINT;
 
 export async function sendMessage(payload) {
